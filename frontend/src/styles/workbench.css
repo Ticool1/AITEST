@@ -1,0 +1,296 @@
+/**
+ * 全站工作台统一样式：按钮 / 面板 / 表单 / 表格
+ * 与 HomeView「平台总览」视觉对齐（Ant Design 浅色）
+ */
+
+body {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+/* —— 按钮 —— */
+button,
+.btn,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 14px;
+  min-height: 32px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: var(--accent-btn);
+  color: var(--text-on-accent);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  box-shadow: none;
+  filter: none;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+/* 侧栏导航按钮：始终左对齐，覆盖全局 button 居中 */
+.shell-nav-item,
+.shell-nav-child,
+.left-app-menu button {
+  justify-content: flex-start !important;
+  text-align: left;
+}
+
+/* 自定义下拉选项：与「按系统筛选」一致 12px，左对齐，勿套主按钮样式 */
+.platform-picker-trigger,
+.platform-picker-option,
+.inline-picker-trigger,
+.inline-picker-option,
+.ps-option {
+  justify-content: flex-start !important;
+  text-align: left;
+  font-size: 12px !important;
+  font-weight: 400;
+  line-height: 1.4;
+  min-height: 0;
+}
+
+.platform-picker-option,
+.inline-picker-option,
+button.platform-picker-option {
+  background: transparent !important;
+  color: var(--text-primary, #262626) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 10px !important;
+  border-radius: 6px;
+  width: 100%;
+}
+
+.platform-picker-option:hover,
+.platform-picker-option.active,
+.inline-picker-option:hover,
+.inline-picker-option.active {
+  background: var(--surface-hover-strong) !important;
+  color: var(--text-primary) !important;
+}
+
+.platform-picker-trigger,
+button.platform-picker-trigger {
+  justify-content: space-between !important;
+  background: var(--surface-input) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-default) !important;
+  padding: 5px 10px !important;
+  min-height: 28px !important;
+  height: auto;
+  box-shadow: none !important;
+}
+
+.platform-picker-menu {
+  font-size: 12px;
+}
+
+button:hover:not(:disabled),
+.btn:hover:not(:disabled),
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-btn-hover, var(--accent-strong));
+  filter: var(--accent-btn-hover-filter, none);
+}
+
+button:disabled,
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button.ghost-btn,
+button.ghost,
+.btn-ghost,
+.btn.ghost {
+  background: var(--surface-ghost, #fff);
+  border-color: var(--border-default);
+  color: var(--text-secondary);
+}
+
+button.ghost-btn:hover:not(:disabled),
+button.ghost:hover:not(:disabled),
+.btn-ghost:hover:not(:disabled),
+.btn.ghost:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--surface-hover-strong);
+  filter: none;
+}
+
+button.danger,
+.btn-danger,
+.btn.danger {
+  background: var(--surface-danger-btn);
+  border-color: var(--border-danger);
+  color: var(--text-danger);
+}
+
+button.danger:hover:not(:disabled),
+.btn-danger:hover:not(:disabled),
+.btn.danger:hover:not(:disabled) {
+  background: var(--danger-hover-bg);
+  border-color: var(--danger-hover-border);
+  color: var(--text-danger);
+  filter: none;
+}
+
+button.secondary,
+.btn-secondary {
+  background: var(--surface-ghost);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+button.secondary:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--surface-hover-strong);
+  filter: none;
+}
+
+/* —— 面板 / 卡片 —— */
+.glass-panel,
+.wb-card {
+  background: var(--surface-glass, #fff);
+  border: 1px solid var(--border-subtle, #f0f0f0);
+  border-radius: 8px;
+  box-shadow: var(--shadow-panel);
+  padding: 18px 20px;
+}
+
+.glass-panel h2,
+.wb-card h2 {
+  margin: 0 0 14px;
+  color: var(--text-heading);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.page-wrap,
+.wb-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* —— 表单 —— */
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+textarea {
+  background: var(--surface-input);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 14px;
+  padding: 6px 11px;
+  min-height: 32px;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+select {
+  background: var(--surface-input);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 5px 10px;
+  min-height: 28px;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:not([type='checkbox']):not([type='radio']):focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring-shadow);
+}
+
+/* —— 表格 —— */
+.wb-table,
+.page-wrap table,
+.glass-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.wb-table th,
+.wb-table td,
+.page-wrap th,
+.page-wrap td,
+.glass-panel th,
+.glass-panel td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13px;
+}
+
+.wb-table th,
+.page-wrap th,
+.glass-panel th {
+  background: var(--surface-table-head);
+  color: var(--text-table-head);
+  font-weight: 500;
+}
+
+/* —— Tab 胶囊 —— */
+.wb-tabs,
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wb-tabs button,
+.tabs button {
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-ghost);
+  color: var(--text-secondary);
+}
+
+.wb-tabs button.on,
+.wb-tabs button.active,
+.tabs button.on,
+.tabs button.active {
+  background: var(--surface-sidebar-active);
+  border-color: var(--border-accent);
+  color: var(--text-accent);
+  font-weight: 500;
+}
+
+/* —— 功能模块左侧菜单按钮：勿用主色填充 —— */
+.left-app-menu button,
+.shell-icon-btn {
+  background: transparent;
+  color: var(--text-secondary);
+  box-shadow: none;
+  filter: none;
+  min-height: auto;
+}
+
+.left-app-menu button:hover:not(:disabled),
+.shell-icon-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-heading);
+  filter: none;
+}

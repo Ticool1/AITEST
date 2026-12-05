@@ -1,0 +1,590 @@
+/**
+ * 全站设计令牌：仅在此文件定义深/浅两套色值。
+ * 业务组件请使用 var(--token)，勿写死 hex/rgba。
+ */
+/* 浅色挂在 :root 上，避免首屏无属性时掉进深色。深色必须比 :root 更具体，否则会被后写的浅色盖住。 */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --app-header-height: 64px;
+
+  --text-primary: #eaf6ff;
+  --text-heading: #e8fbff;
+  --text-secondary: rgba(177, 217, 232, 0.92);
+  --text-muted: rgba(177, 217, 232, 0.72);
+  --text-placeholder: rgba(180, 236, 255, 0.42);
+  --text-accent: #b8ecff;
+  --text-accent-strong: #58dbff;
+  --text-table-head: #7fdfff;
+  --text-brand: #58dbff;
+  --text-user: #6fe6ff;
+  --text-on-accent: #04202f;
+  --text-danger: #ff9a9a;
+  --text-danger-soft: #ffb7b7;
+  --text-success: #6ee8b0;
+  --text-inverse: #041e2e;
+
+  --link-color: #5ed9ff;
+  --link-hover: #a8efff;
+
+  --border-subtle: rgba(94, 205, 255, 0.12);
+  --border-default: rgba(94, 205, 255, 0.24);
+  --border-strong: rgba(94, 205, 255, 0.32);
+  --border-accent: rgba(88, 219, 255, 0.42);
+  --border-accent-hover: rgba(88, 219, 255, 0.55);
+  --border-danger: rgba(239, 68, 68, 0.42);
+  --border-danger-soft: rgba(239, 68, 68, 0.22);
+  --border-header: rgba(53, 187, 255, 0.35);
+
+  --surface-page: #0b2338;
+  --surface-shell: transparent;
+  --surface-header: transparent;
+  --surface-card: linear-gradient(
+    165deg,
+    rgba(18, 52, 82, 0.55) 0%,
+    rgba(10, 32, 54, 0.72) 100%
+  );
+  --surface-card-shine: linear-gradient(
+    125deg,
+    rgba(71, 227, 255, 0.12) 0%,
+    transparent 42%,
+    transparent 100%
+  );
+  --surface-panel: linear-gradient(
+    180deg,
+    rgba(15, 47, 74, 0.72) 0%,
+    rgba(8, 28, 50, 0.78) 100%
+  );
+  --surface-glass: linear-gradient(
+    180deg,
+    rgba(15, 47, 74, 0.72) 0%,
+    rgba(8, 28, 50, 0.78) 100%
+  );
+  --surface-input: rgba(8, 34, 53, 0.64);
+  --surface-input-deep: rgba(7, 28, 46, 0.78);
+  --surface-ghost: rgba(8, 34, 53, 0.4);
+  --surface-btn-icon: rgba(8, 34, 53, 0.55);
+  --surface-hover: rgba(29, 214, 255, 0.06);
+  --surface-hover-strong: rgba(29, 214, 255, 0.12);
+  --surface-table-wrap: rgba(8, 28, 50, 0.52);
+  --surface-table-head: rgba(10, 42, 66, 0.96);
+  --surface-table-row-hover: rgba(29, 214, 255, 0.06);
+  --surface-modal: linear-gradient(
+    180deg,
+    rgba(10, 42, 66, 0.96) 0%,
+    rgba(8, 32, 54, 0.98) 100%
+  );
+  --surface-modal-mask: rgba(1, 10, 20, 0.55);
+  --surface-sidebar: linear-gradient(
+    180deg,
+    rgba(6, 24, 42, 0.35) 0%,
+    rgba(4, 18, 34, 0.55) 100%
+  );
+  --surface-sidebar-active: linear-gradient(
+    180deg,
+    rgba(15, 47, 74, 0.75) 0%,
+    rgba(8, 28, 50, 0.82) 100%
+  );
+  --surface-composer: linear-gradient(
+    180deg,
+    rgba(15, 47, 74, 0.75) 0%,
+    rgba(8, 28, 50, 0.82) 100%
+  );
+  --surface-danger-subtle: rgba(40, 12, 18, 0.35);
+  --surface-danger-btn: rgba(70, 18, 24, 0.34);
+  --surface-success-subtle: rgba(10, 48, 42, 0.88);
+  --surface-save-done: linear-gradient(
+    155deg,
+    rgba(10, 48, 42, 0.88) 0%,
+    rgba(6, 28, 32, 0.96) 100%
+  );
+  --surface-save-pending: linear-gradient(
+    155deg,
+    rgba(10, 42, 64, 0.92) 0%,
+    rgba(6, 24, 40, 0.96) 100%
+  );
+  --surface-checkbox: rgba(6, 22, 40, 0.96);
+  --surface-checkbox-checked: #34d4ff;
+  --surface-sticky-footer: rgba(8, 32, 54, 0.98);
+  --surface-toast: rgba(10, 42, 66, 0.95);
+  --surface-login-card: linear-gradient(
+    165deg,
+    rgba(15, 47, 74, 0.78) 0%,
+    rgba(8, 28, 50, 0.9) 100%
+  );
+
+  /* 七月深色壳层：青色玻璃，不用后来的绿色 */
+  --shell-primary: #58dbff;
+  --shell-primary-strong: #7fdfff;
+  --shell-glass-bg: rgba(8, 28, 50, 0.72);
+  --shell-glass-border: rgba(94, 205, 255, 0.16);
+  --shell-page-bg: var(--surface-page);
+  --shell-nav-active-bg: rgba(29, 214, 255, 0.14);
+  --shell-nav-active-fg: #b8ecff;
+  --shell-sidebar-bg: var(--shell-glass-bg);
+  --shell-nav-text: var(--text-secondary);
+  --shell-nav-text-muted: var(--text-muted);
+  --shell-nav-hover-bg: var(--surface-hover);
+  --shell-nav-group-bg: rgba(255, 255, 255, 0.04);
+  --shell-nav-parent-active: #7fdfff;
+
+  --accent: #34d4ff;
+  --accent-strong: #58dbff;
+  --accent-btn: linear-gradient(
+    180deg,
+    rgba(58, 216, 255, 0.92) 0%,
+    rgba(21, 160, 207, 0.92) 100%
+  );
+  --accent-btn-hover: rgba(58, 216, 255, 0.98);
+  --accent-btn-hover-filter: brightness(1.06);
+  --accent-glow: rgba(61, 212, 255, 0.55);
+  --accent-shadow: rgba(49, 224, 255, 0.18);
+
+  --gradient-page: radial-gradient(
+      circle at 18% 8%,
+      rgba(42, 177, 234, 0.35),
+      rgba(8, 36, 58, 0.95) 42%
+    ),
+    linear-gradient(180deg, #0c2f49 0%, #0a2238 58%, #081c32 100%);
+  --gradient-login-page: radial-gradient(
+      circle at 22% 12%,
+      rgba(42, 177, 234, 0.32),
+      rgba(8, 36, 58, 0.92) 46%
+    ),
+    linear-gradient(180deg, #0c2f49 0%, #0a2238 55%, #081c32 100%);
+
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-card-hover: 0 20px 40px rgba(0, 0, 0, 0.35), 0 0 28px rgba(49, 224, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-panel: 0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.45);
+  --shadow-composer: 0 14px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-thumb: 0 8px 24px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(189, 244, 255, 0.12);
+  --shadow-login: 0 28px 56px rgba(0, 0, 0, 0.42), 0 0 40px rgba(29, 214, 255, 0.08);
+
+  --scrollbar-size: 10px;
+  --scrollbar-thumb-border: 2px;
+  --scrollbar-thumb-radius: 6px;
+  --scrollbar-thumb: rgba(88, 219, 255, 0.32);
+  --scrollbar-thumb-hover: rgba(88, 219, 255, 0.52);
+  --scrollbar-track: transparent;
+
+  --focus-ring: rgba(88, 219, 255, 0.35);
+  --focus-ring-shadow: 0 0 0 3px rgba(29, 214, 255, 0.12);
+  --autofill-bg: #082235;
+  --autofill-text: #eaf6ff;
+
+  --text-label: rgba(142, 202, 224, 0.95);
+  --text-icon: rgba(111, 230, 255, 0.75);
+  --text-bright: #ffffff;
+  --text-chat: rgba(220, 245, 255, 0.92);
+  --text-cyan-soft: #8ce7ff;
+  --text-error-banner: #ffc9c9;
+  --surface-login-input: rgba(6, 22, 40, 0.55);
+  --surface-error-banner: rgba(90, 24, 32, 0.45);
+  --border-error-banner: rgba(255, 138, 138, 0.35);
+  --text-success-banner: #b8f5d8;
+  --surface-success-banner: rgba(12, 58, 44, 0.72);
+  --border-success-banner: rgba(110, 232, 176, 0.4);
+  --overlay-table-loading: rgba(4, 18, 32, 0.78);
+  --border-faint: rgba(94, 205, 255, 0.16);
+  --border-ghost: rgba(94, 205, 255, 0.08);
+  --border-spinner: rgba(94, 205, 255, 0.2);
+  --surface-input-overlay: rgba(8, 34, 53, 0.95);
+  --surface-table-deep: rgba(10, 42, 66, 0.98);
+  --shadow-btn-primary: 0 10px 28px rgba(29, 214, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --shadow-btn-primary-hover: 0 14px 36px rgba(29, 214, 255, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+
+  --danger-hover-bg: rgba(239, 68, 68, 0.14);
+  --danger-hover-border: rgba(239, 68, 68, 0.52);
+  --danger-solid-hover: rgba(239, 68, 68, 0.2);
+
+  --overlay-glow-cyan: radial-gradient(
+    circle,
+    rgba(41, 214, 255, 0.18) 0%,
+    transparent 70%
+  );
+  --overlay-glow-green: radial-gradient(
+    circle,
+    rgba(72, 220, 160, 0.15) 0%,
+    transparent 70%
+  );
+
+  /* 接口自动化：侧栏 / 聊天 / 输入区 */
+  --surface-nav-sidebar: linear-gradient(
+    180deg,
+    rgba(10, 36, 58, 0.92) 0%,
+    rgba(6, 22, 40, 0.96) 100%
+  );
+  --border-nav-sidebar: rgba(53, 187, 255, 0.28);
+  --shadow-nav-sidebar: 4px 0 24px rgba(0, 0, 0, 0.2);
+  --surface-chat: linear-gradient(180deg, rgba(8, 32, 54, 0.25) 0%, rgba(6, 24, 42, 0.4) 100%);
+  --surface-bubble-assistant: rgba(15, 47, 74, 0.88);
+  --surface-bubble-user: rgba(29, 214, 255, 0.14);
+  --surface-import-attach: rgba(0, 0, 0, 0.22);
+  --surface-import-attach-icon: rgba(29, 214, 255, 0.12);
+  --surface-import-attach-meta: rgba(255, 255, 255, 0.06);
+  --border-import-attach: rgba(88, 219, 255, 0.22);
+  --shadow-bubble: 0 8px 24px rgba(0, 0, 0, 0.22);
+  --surface-composer-dock: linear-gradient(
+    180deg,
+    rgba(10, 38, 62, 0.82) 0%,
+    rgba(6, 24, 44, 0.92) 100%
+  );
+  --border-composer-dock: rgba(120, 220, 255, 0.22);
+  --shadow-composer-dock: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --surface-hint: linear-gradient(155deg, rgba(12, 44, 68, 0.75) 0%, rgba(8, 28, 48, 0.88) 100%);
+  --text-hint-title: #e8f9ff;
+  --text-hint-lead: #c8e8f5;
+  --text-hint-tip: rgba(177, 217, 232, 0.78);
+  --surface-kbd: rgba(8, 34, 53, 0.6);
+  --border-kbd: rgba(88, 219, 255, 0.35);
+  --text-menu: rgba(200, 238, 255, 0.88);
+  --text-section: rgba(142, 202, 224, 0.75);
+  --text-tips: rgba(177, 217, 232, 0.65);
+  --border-split-line: rgba(53, 187, 255, 0.35);
+  --surface-chip: rgba(8, 34, 53, 0.35);
+  --border-chip: rgba(94, 205, 255, 0.2);
+  --text-thinking: rgba(200, 238, 255, 0.88);
+  --surface-thinking-dot: rgba(88, 219, 255, 0.85);
+  --border-bubble-stream: rgba(88, 219, 255, 0.5);
+  --shadow-bubble-stream: 0 0 16px rgba(29, 214, 255, 0.08);
+  --surface-caret: rgba(88, 219, 255, 0.9);
+  --text-composer-placeholder: rgba(160, 210, 228, 0.45);
+  --surface-save-panel: linear-gradient(155deg, rgba(10, 42, 64, 0.92) 0%, rgba(6, 24, 40, 0.96) 100%);
+  --border-save-panel: rgba(88, 219, 255, 0.22);
+  --shadow-save-panel: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(146, 227, 255, 0.08);
+  --border-save-done: rgba(72, 220, 160, 0.35);
+  --text-save-title: #e8f9ff;
+  --text-save-title-done: #d4ffe8;
+  --surface-case-row: rgba(4, 20, 34, 0.55);
+  --border-case-row: rgba(88, 219, 255, 0.12);
+  --border-case-row-selected: rgba(88, 219, 255, 0.38);
+  --border-case-row-saved: rgba(72, 220, 160, 0.28);
+  --surface-case-row-saved: rgba(72, 220, 160, 0.06);
+  --badge-get-fg: #7ee8b0;
+  --badge-get-bg: rgba(46, 160, 110, 0.2);
+  --badge-post-fg: #7ec8ff;
+  --badge-post-bg: rgba(42, 140, 220, 0.22);
+  --badge-mutate-fg: #ffd28a;
+  --badge-mutate-bg: rgba(200, 140, 40, 0.2);
+  --badge-delete-bg: rgba(200, 60, 60, 0.2);
+  --scope-pill-system-fg: #d4e8ff;
+  --scope-pill-system-bg: rgba(120, 160, 220, 0.12);
+  --scope-pill-system-border: rgba(120, 160, 220, 0.28);
+  --scope-pill-project-bg: rgba(88, 219, 255, 0.1);
+  --scope-pill-project-border: rgba(88, 219, 255, 0.25);
+  --text-save-select: rgba(217, 246, 255, 0.9);
+  --text-save-meta: rgba(200, 236, 255, 0.88);
+  --btn-save-gradient: linear-gradient(135deg, #5ce4ff 0%, #2ab8e8 100%);
+  --btn-save-fg: #062636;
+  --spinner-save-border: rgba(6, 38, 54, 0.25);
+  --spinner-save-accent: #062636;
+  --shadow-dropdown: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--surface-hover-strong);
+  --surface-dropdown: #0c2f4a;
+  --surface-picker-field: #0a2438;
+  --surface-picker-active: rgba(29, 214, 255, 0.14);
+  --border-picker-active: rgba(88, 219, 255, 0.35);
+  --surface-save-icon-done: rgba(72, 220, 160, 0.12);
+  --border-save-icon-done: rgba(72, 220, 160, 0.4);
+  --surface-save-count-done: rgba(72, 220, 160, 0.12);
+  --border-save-count-done: rgba(72, 220, 160, 0.35);
+  --border-save-toolbar: rgba(88, 219, 255, 0.12);
+  --border-save-icon: rgba(88, 219, 255, 0.35);
+  --border-save-tool: rgba(88, 219, 255, 0.22);
+  --surface-saved-badge: rgba(72, 220, 160, 0.15);
+  --border-saved-badge: rgba(72, 220, 160, 0.35);
+  --surface-case-detail: rgba(6, 28, 46, 0.72);
+  --border-case-detail: rgba(88, 219, 255, 0.18);
+  --shadow-case-detail: inset 0 1px 0 rgba(146, 227, 255, 0.06);
+  --surface-case-url: rgba(4, 18, 30, 0.65);
+  --border-case-url: rgba(88, 219, 255, 0.14);
+  --surface-case-json: rgba(2, 12, 22, 0.85);
+  --border-case-json: rgba(88, 219, 255, 0.1);
+  --text-case-json: rgba(210, 240, 255, 0.92);
+
+  /* UI 自动化：目录树 / 录制 / 报告 */
+  --shadow-folder-expanded: 0 0 0 1px rgba(46, 231, 255, 0.06) inset;
+  --border-folder-l1: rgba(103, 232, 255, 0.1);
+  --surface-folder-chevron: rgba(8, 31, 49, 0.45);
+  --text-folder-chevron: #8ecfff;
+  --surface-folder-hover: rgba(103, 232, 255, 0.06);
+  --surface-folder-active: rgba(46, 231, 255, 0.12);
+  --border-folder-active-bar: rgba(46, 231, 255, 0.85);
+  --surface-folder-badge: rgba(8, 31, 49, 0.55);
+  --border-folder-badge-muted: rgba(152, 182, 199, 0.35);
+  --surface-folder-l2: rgba(2, 14, 26, 0.45);
+  --border-folder-l2: rgba(103, 232, 255, 0.08);
+  --border-folder-indent: rgba(103, 232, 255, 0.25);
+  --text-warning: #ffcb6b;
+  --border-status-warn: rgba(255, 203, 107, 0.42);
+  --border-status-ok: rgba(103, 247, 176, 0.5);
+  --border-status-fail: rgba(255, 113, 138, 0.5);
+  --text-error-bright: #ff7d93;
+  --surface-record-dock: rgba(4, 28, 48, 0.96);
+  --text-record-dock: #cde9f8;
+  --surface-case-expand: rgba(2, 18, 32, 0.5);
+  --border-case-expand: rgba(103, 232, 255, 0.18);
+  --surface-summary: rgba(2, 18, 32, 0.38);
+  --surface-step-card: rgba(2, 18, 32, 0.52);
+  --text-step-head: #dff7ff;
+  --surface-code-block: rgba(0, 10, 20, 0.72);
+  --surface-record-btn: rgba(46, 231, 255, 0.12);
+  --border-record-btn: rgba(103, 232, 255, 0.55);
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --text-primary: #1a1f2e;
+  --text-heading: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-placeholder: #9ca3af;
+  --text-accent: #0369a1;
+  --text-accent-strong: #0369a1;
+  --text-table-head: #374151;
+  --text-brand: #0369a1;
+  --text-user: #0f766e;
+  --text-on-accent: #ffffff;
+  --text-danger: #b91c1c;
+  --text-danger-soft: #dc2626;
+  --text-success: #047857;
+  --text-inverse: #ffffff;
+
+  --link-color: #0369a1;
+  --link-hover: #0284c7;
+
+  --border-subtle: #e5e7eb;
+  --border-default: #d1d5db;
+  --border-strong: #9ca3af;
+  --border-accent: #7dd3fc;
+  --border-accent-hover: #38bdf8;
+  --border-danger: #fca5a5;
+  --border-danger-soft: #fecaca;
+  --border-header: #e5e7eb;
+
+  --surface-page: #f3f4f6;
+  --surface-shell: transparent;
+  --surface-header: #ffffff;
+  --surface-card: #ffffff;
+  --surface-card-shine: linear-gradient(
+    125deg,
+    rgba(14, 165, 233, 0.06) 0%,
+    transparent 42%,
+    transparent 100%
+  );
+  --surface-panel: #ffffff;
+  --surface-glass: #ffffff;
+  --surface-input: #ffffff;
+  --surface-input-deep: #ffffff;
+  --surface-ghost: #f9fafb;
+  --surface-btn-icon: #f3f4f6;
+  --surface-hover: rgba(15, 23, 42, 0.04);
+  --surface-hover-strong: #f3f4f6;
+  --surface-table-wrap: #ffffff;
+  --surface-table-head: #fafafa;
+  --surface-table-row-hover: rgba(15, 23, 42, 0.04);
+  --surface-modal: #ffffff;
+  --surface-modal-mask: rgba(15, 23, 42, 0.45);
+  --surface-sidebar: #f9fafb;
+  --surface-sidebar-active: #f3f4f6;
+  --surface-composer: #ffffff;
+  --surface-danger-subtle: #fef2f2;
+  --surface-danger-btn: #ffffff;
+  --surface-success-subtle: #ecfdf5;
+  --surface-save-done: linear-gradient(155deg, #ecfdf5 0%, #f0fdf4 100%);
+  --surface-save-pending: linear-gradient(155deg, #f0f9ff 0%, #ffffff 100%);
+  --surface-checkbox: #ffffff;
+  --surface-checkbox-checked: #0284c7;
+  --surface-sticky-footer: #ffffff;
+  --surface-toast: #ffffff;
+  --surface-login-card: #ffffff;
+
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-btn: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  --accent-btn-hover-filter: brightness(1.04);
+  --accent-glow: rgba(14, 165, 233, 0.25);
+  --accent-shadow: rgba(14, 165, 233, 0.2);
+
+  --gradient-page: linear-gradient(180deg, #f9fafb 0%, #f3f4f6 100%);
+  --gradient-login-page: linear-gradient(180deg, #f0f9ff 0%, #f3f4f6 100%);
+
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-card-hover: 0 12px 28px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(14, 165, 233, 0.15);
+  --shadow-panel: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-modal: 0 20px 48px rgba(15, 23, 42, 0.18);
+  --shadow-composer: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --shadow-thumb: 0 2px 8px rgba(15, 23, 42, 0.1);
+  --shadow-login: 0 20px 40px rgba(15, 23, 42, 0.12);
+
+  --scrollbar-size: 10px;
+  --scrollbar-thumb-border: 2px;
+  --scrollbar-thumb-radius: 6px;
+  --scrollbar-thumb: rgba(148, 163, 184, 0.65);
+  --scrollbar-thumb-hover: rgba(100, 116, 139, 0.85);
+  --scrollbar-track: transparent;
+
+  --focus-ring: rgba(14, 165, 233, 0.35);
+  --focus-ring-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+  --autofill-bg: #ffffff;
+  --autofill-text: #1a1f2e;
+
+  --text-label: #374151;
+  --text-icon: #0e7490;
+  --text-bright: #111827;
+  --text-chat: #374151;
+  --text-cyan-soft: #0369a1;
+  --text-error-banner: #b91c1c;
+  --surface-login-input: #f9fafb;
+  --surface-error-banner: #fef2f2;
+  --border-error-banner: #fecaca;
+  --text-success-banner: #047857;
+  --surface-success-banner: #ecfdf5;
+  --border-success-banner: #6ee7b7;
+  --overlay-table-loading: rgba(255, 255, 255, 0.82);
+  --border-faint: #e5e7eb;
+  --border-ghost: #f3f4f6;
+  --border-spinner: #e5e7eb;
+  --surface-input-overlay: #ffffff;
+  --surface-table-deep: #f9fafb;
+  --shadow-btn-primary: 0 4px 14px rgba(14, 165, 233, 0.25);
+  --shadow-btn-primary-hover: 0 8px 20px rgba(14, 165, 233, 0.3);
+
+  --danger-hover-bg: #fef2f2;
+  --danger-hover-border: #f87171;
+  --danger-solid-hover: #fee2e2;
+
+  --overlay-glow-cyan: none;
+  --overlay-glow-green: none;
+
+  --surface-nav-sidebar: #ffffff;
+  --border-nav-sidebar: #e5e7eb;
+  --shadow-nav-sidebar: 4px 0 16px rgba(15, 23, 42, 0.06);
+  --surface-chat: #ffffff;
+  --surface-bubble-assistant: #ffffff;
+  --surface-bubble-user: #e0f2fe;
+  --surface-import-attach: #f1f5f9;
+  --surface-import-attach-icon: #e0f2fe;
+  --surface-import-attach-meta: #e2e8f0;
+  --border-import-attach: #cbd5e1;
+  --shadow-bubble: 0 2px 10px rgba(15, 23, 42, 0.08);
+  --surface-composer-dock: #ffffff;
+  --border-composer-dock: #d1d5db;
+  --shadow-composer-dock: var(--shadow-composer);
+  --surface-hint: #f9fafb;
+  --text-hint-title: #0c4a6e;
+  --text-hint-lead: #374151;
+  --text-hint-tip: #6b7280;
+  --surface-kbd: #f3f4f6;
+  --border-kbd: #bae6fd;
+  --text-menu: #374151;
+  --text-section: #6b7280;
+  --text-tips: #9ca3af;
+  --border-split-line: #e5e7eb;
+  --surface-chip: #f3f4f6;
+  --border-chip: #e5e7eb;
+  --text-thinking: #6b7280;
+  --surface-thinking-dot: #0284c7;
+  --border-bubble-stream: #38bdf8;
+  --shadow-bubble-stream: 0 0 0 3px rgba(14, 165, 233, 0.12);
+  --surface-caret: #0284c7;
+  --text-composer-placeholder: #9ca3af;
+  --surface-save-panel: #ffffff;
+  --border-save-panel: #bae6fd;
+  --shadow-save-panel: var(--shadow-panel);
+  --border-save-done: #6ee7b7;
+  --text-save-title: #111827;
+  --text-save-title-done: #047857;
+  --surface-case-row: #f9fafb;
+  --border-case-row: #e5e7eb;
+  --border-case-row-selected: #7dd3fc;
+  --border-case-row-saved: #6ee7b7;
+  --surface-case-row-saved: #ecfdf5;
+  --badge-get-fg: #047857;
+  --badge-get-bg: #d1fae5;
+  --badge-post-fg: #0369a1;
+  --badge-post-bg: #e0f2fe;
+  --badge-mutate-fg: #b45309;
+  --badge-mutate-bg: #fef3c7;
+  --badge-delete-bg: #fee2e2;
+  --scope-pill-system-fg: #1e40af;
+  --scope-pill-system-bg: #eff6ff;
+  --scope-pill-system-border: #bfdbfe;
+  --scope-pill-project-bg: #e0f2fe;
+  --scope-pill-project-border: #7dd3fc;
+  --text-save-select: #374151;
+  --text-save-meta: #4b5563;
+  --btn-save-gradient: var(--accent-btn);
+  --btn-save-fg: #ffffff;
+  --spinner-save-border: rgba(2, 132, 199, 0.2);
+  --spinner-save-accent: #ffffff;
+  --shadow-dropdown: 0 8px 24px rgba(15, 23, 42, 0.12), 0 0 0 1px #e5e7eb;
+  --surface-dropdown: #ffffff;
+  --surface-picker-field: #ffffff;
+  --surface-picker-active: #e0f2fe;
+  --border-picker-active: #7dd3fc;
+  --surface-save-icon-done: #ecfdf5;
+  --border-save-icon-done: #6ee7b7;
+  --surface-save-count-done: #ecfdf5;
+  --border-save-count-done: #6ee7b7;
+  --border-save-toolbar: #e5e7eb;
+  --border-save-icon: #bae6fd;
+  --border-save-tool: #e5e7eb;
+  --surface-saved-badge: #ecfdf5;
+  --border-saved-badge: #6ee7b7;
+  --surface-case-detail: #ffffff;
+  --border-case-detail: #e5e7eb;
+  --shadow-case-detail: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --surface-case-url: #f9fafb;
+  --border-case-url: #e5e7eb;
+  --surface-case-json: #f8fafc;
+  --border-case-json: #e2e8f0;
+  --text-case-json: #334155;
+
+  --shadow-folder-expanded: 0 0 0 1px #bae6fd inset;
+  --border-folder-l1: #e5e7eb;
+  --surface-folder-chevron: #f3f4f6;
+  --text-folder-chevron: #0369a1;
+  --surface-folder-hover: rgba(14, 165, 233, 0.06);
+  --surface-folder-active: #e0f2fe;
+  --border-folder-active-bar: #0284c7;
+  --surface-folder-badge: #f3f4f6;
+  --border-folder-badge-muted: #d1d5db;
+  --surface-folder-l2: #f9fafb;
+  --border-folder-l2: #e5e7eb;
+  --border-folder-indent: #bae6fd;
+  --text-warning: #b45309;
+  --border-status-warn: #fcd34d;
+  --border-status-ok: #6ee7b7;
+  --border-status-fail: #fca5a5;
+  --text-error-bright: #dc2626;
+  --surface-record-dock: #ffffff;
+  --text-record-dock: #374151;
+  --surface-case-expand: #f9fafb;
+  --border-case-expand: #e5e7eb;
+  --surface-summary: #f9fafb;
+  --surface-step-card: #ffffff;
+  --text-step-head: #111827;
+  --surface-code-block: #f3f4f6;
+  --surface-record-btn: #e0f2fe;
+  --border-record-btn: #7dd3fc;
+
+  --app-header-height: 64px;
+  --shell-primary: #0284c7;
+  --shell-primary-strong: #0369a1;
+  --shell-glass-bg: #ffffff;
+  --shell-glass-border: #e5e7eb;
+  --shell-page-bg: #f3f4f6;
+  --shell-nav-active-bg: #e0f2fe;
+  --shell-nav-active-fg: #0369a1;
+  --shell-sidebar-bg: #f9fafb;
+  --shell-nav-text: #1a1f2e;
+  --shell-nav-text-muted: #4b5563;
+  --shell-nav-hover-bg: rgba(15, 23, 42, 0.04);
+  --shell-nav-group-bg: transparent;
+  --shell-nav-parent-active: #0369a1;
+}

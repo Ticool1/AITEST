@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="AITestSite">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#143552"/>
+      <stop stop-color="#0b2338"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="10" y1="8" x2="22" y2="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#47e3ff"/>
+      <stop stop-color="#58dbff"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="21" y1="7" x2="27" y2="14" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a8efff"/>
+      <stop stop-color="#6fe6ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" stroke="#58dbff" stroke-opacity="0.28"/>
+  <path
+    fill="url(#mark)"
+    d="M16 8.2 22.8 23.2h-2.35l-1.28-3.35h-5.34l-1.28 3.35H10.2L16 8.2Zm0 5.05-1.86 4.85h3.72L16 13.25Z"
+  />
+  <path
+    d="M9.2 22.4 11.1 24.3 14.2 20.6"
+    stroke="#6ee8b0"
+    stroke-width="1.85"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    fill="url(#spark)"
+    d="M24.1 8.1h.95v2.85h2.85v.95h-2.85v2.85h-.95v-2.85h-2.85v-.95h2.85V8.1Z"
+  />
+</svg>

@@ -1,0 +1,91 @@
+/**
+ * 功能测试模块：深浅色主题统一对比度
+ * 覆盖各子面板中遗留的硬编码色，保证亮色模式下表格/侧栏/表单可读
+ */
+
+/* —— 左侧导航 —— */
+.left-app-menu button {
+  color: var(--text-menu);
+}
+.left-app-menu button.on {
+  color: var(--shell-nav-active-fg, var(--text-heading));
+  background: var(--shell-nav-active-bg, var(--surface-sidebar-active));
+  border-color: transparent;
+}
+.left-app-menu button:hover:not(.on) {
+  background: var(--surface-hover);
+  color: var(--text-heading);
+}
+
+/* —— 表格（需求评审 / 用例设计 / 用例管理） —— */
+.review-table,
+.data-table,
+.manage-table {
+  color: var(--text-primary);
+}
+.review-table th,
+.data-table th,
+.manage-table th {
+  background: var(--surface-table-head);
+  color: var(--text-table-head);
+}
+.review-table tbody tr:hover td,
+.data-table tr:hover td,
+.manage-table tbody tr:hover td {
+  background: var(--surface-table-row-hover);
+}
+.table-scroll,
+.table-wrap {
+  border-color: var(--border-faint);
+}
+
+/* —— 表单控件 —— */
+.filter-row select,
+.case-gen-main select,
+.input-grid select,
+.history-platform-filter select {
+  background: var(--surface-input);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+  font-size: 12px;
+}
+
+.case-gen-main input:not([type='checkbox']):not([type='radio']),
+.case-gen-main textarea,
+.input-grid input,
+.input-grid textarea {
+  background: var(--surface-input);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+
+/* —— 严重度标签 —— */
+.sev-high {
+  border-color: var(--border-status-fail);
+}
+.sev-medium {
+  background: color-mix(in srgb, var(--text-warning) 14%, var(--surface-panel));
+  border-color: var(--border-status-warn);
+  color: var(--text-warning);
+}
+.sev-low {
+  background: color-mix(in srgb, var(--text-success) 14%, var(--surface-panel));
+  border-color: var(--border-status-ok);
+  color: var(--text-success);
+}
+
+/* —— 风险预警统计/徽章 —— */
+.stat.type-easy,
+.badge.type.type-easy {
+  background: color-mix(in srgb, var(--text-warning) 16%, var(--surface-panel));
+  color: var(--text-warning);
+}
+.stat.type-miss,
+.badge.type.type-miss {
+  background: color-mix(in srgb, #7c3aed 12%, var(--surface-panel));
+  color: #6d28d9;
+}
+[data-theme='dark'] .stat.type-miss,
+[data-theme='dark'] .badge.type.type-miss {
+  color: #c4b5fd;
+}

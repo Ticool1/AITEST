@@ -1,0 +1,22 @@
+# 平台（Django）与进程内接口执行器共用
+Django>=5.1,<6
+PyMySQL>=1.1
+cryptography>=42.0
+djangorestframework>=3.15
+djangorestframework-simplejwt>=5.5.1
+django-cors-headers>=4.4
+python-dotenv>=1.0
+requests>=2.32
+openai>=1.51
+langgraph>=0.2.30
+langchain-openai>=0.2.0
+redis>=5.0
+
+# 接口执行器
+pytest==7.4.3
+allure-pytest==2.13.2
+allure-python-commons
+jsonpath==0.82.2
+pycryptodome>=3.20.0
+ddddocr>=1.4.11
+psycopg2-binary>=2.9.0
